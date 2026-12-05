@@ -162,8 +162,13 @@ h2 .fine{color:var(--testo)}
 .agg p small{display:block;margin-top:10px;font:400 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#FFB08F}
 .agg .freccia{margin-top:18px}
 .agg .prezzo + .freccia{margin-top:16px}
-.agg p.prezzo-extra{margin-top:6px;font-size:14px;line-height:1.4;color:var(--testo3)}
-.agg .prezzo-extra + .freccia{margin-top:14px}
+.agg .opzione{margin-top:16px;padding:13px 0}
+.agg .opz-t{font-size:15px}
+.agg .opz-t small{margin-top:3px}
+.agg .opzione + .freccia{margin-top:16px}
+.agg .prezzo .piu-sito{font:500 17px/1.35 var(--sans);letter-spacing:-.01em}
+.opzione[aria-pressed="true"] .opz-segno::before,.opzione[aria-pressed="true"] .opz-segno::after{opacity:0;transform:rotate(180deg) scale(.3)}
+.opzione[aria-pressed="true"] .opz-segno svg{opacity:1;transform:none}
 .faq{margin-top:34px;border-top:1px solid var(--line)}
 .faq-v{border-bottom:1px solid var(--line)}
 .faq-d{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font:450 17px/1.35 var(--sans);letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
@@ -290,6 +295,8 @@ html,body{overscroll-behavior-y:none}
   .agg-dx{display:flex;flex-direction:column;align-items:flex-start}
   .agg-icona{display:block;width:100%;height:240px;-webkit-mask-image:linear-gradient(180deg,#000 42%,rgba(0,0,0,0) 96%);mask-image:linear-gradient(180deg,#000 42%,rgba(0,0,0,0) 96%)}
   .agg-icona svg{display:block;height:100%;width:auto}
+  #a-sito .agg-icona{height:190px}
+  .agg .opzione{margin-top:18px}
   .agg .prezzo{margin-top:4px}.agg .prezzo b{font-size:44px}
   .agg .freccia{margin-top:22px;font-size:17px}
   .agg-info{top:48px;right:72px;font-size:11px}
@@ -568,9 +575,12 @@ h2{text-wrap:wrap}
           </div>
           <div class="agg-dx">
             <div class="agg-icona" aria-hidden="true"><svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="rgba(245,244,239,.85)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="34" width="200" height="140" rx="2"/><path d="M40 56H240"/><circle cx="54" cy="45" r="2.4"/><circle cx="63" cy="45" r="2.4"/><circle cx="72" cy="45" r="2.4"/><rect x="58" y="74" width="120" height="56" rx="1" stroke="#FF5A1F"/><path d="M58 150H130"/><rect x="214" y="96" width="70" height="128" rx="2" fill="#18170F"/><path d="M238 106H260"/><rect x="224" y="122" width="50" height="34" rx="0" stroke="#FF5A1F"/><rect x="224" y="196" width="50" height="14" rx="1"/></g></svg></div>
-            <p class="prezzo"><b>500&nbsp;€</b><span>una volta sola</span></p>
-            <p class="prezzo-extra">+&nbsp;30&nbsp;€/mese per la gestione del sito</p>
-            <a class="freccia" href="https://wa.me/393520338377?text=Ciao%2C%20mi%20interessa%20un%20sito%20web%20o%20un%20e-commerce" target="_blank" rel="noopener">Contattaci <span class="fr" aria-hidden="true">→</span></a>
+            <p class="prezzo" id="sito-prezzo"><b>500&nbsp;€</b><span>una volta sola</span><b class="piu-sito" id="sito-piu" aria-hidden="true">+&nbsp;30&nbsp;€/mese</b></p>
+            <button class="opzione" id="sito-gestione" type="button" aria-pressed="false">
+              <span class="opz-in"><span class="opz-segno" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span class="opz-t">Aggiungi gestione attiva del sito<small>30&nbsp;€ al mese</small></span></span>
+            </button>
+            <a class="freccia" id="sito-contatta" href="https://wa.me/393520338377?text=Ciao%2C%20mi%20interessa%20un%20sito%20web%20o%20un%20e-commerce" data-base="Ciao, mi interessa un sito web o un e-commerce" data-gest="Ciao, mi interessa un sito web o un e-commerce con la gestione attiva del sito a 30 € al mese" target="_blank" rel="noopener">Contattaci <span class="fr" aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="agg" id="a-video" style="--n:1">
@@ -760,6 +770,20 @@ h2{text-wrap:wrap}
     var scheda=opzioneSito({slot:document.getElementById('opz-slot'),riga:document.getElementById('crescita-sito'),voce:document.getElementById('crescita-sito-voce'),
       prezzo:document.getElementById('crescita-prezzo'),piu:document.getElementById('crescita-piu')},messaggio);
     window.CRESCITA={scheda:scheda,messaggio:messaggio,opzioneSito:opzioneSito};
+    var gb=document.getElementById('sito-gestione'),gp=document.getElementById('sito-prezzo'),gq=document.getElementById('sito-piu'),ga=document.getElementById('sito-contatta');
+    if(gb)gb.addEventListener('click',function(){
+      var s=gb.getAttribute('aria-pressed')!=='true';
+      gb.setAttribute('aria-pressed',String(s));gq.setAttribute('aria-hidden',String(!s));
+      ga.href='https://wa.me/393520338377?text='+encodeURIComponent(ga.dataset[s?'gest':'base']);
+      if(fermo.matches||!gq.animate){gq.classList.toggle('si',s);return}
+      var h0=gp.offsetHeight;gq.classList.add('si');var h1=gp.scrollHeight;
+      if(!s){gq.classList.remove('si');h1=gp.offsetHeight;gq.classList.add('si')}
+      var an=gq.animate(s?[{clipPath:'inset(-20% 100% -20% 0)'},{clipPath:'inset(-20% 0 -20% 0)'}]:[{clipPath:'inset(-20% 0 -20% 0)'},{clipPath:'inset(-20% 100% -20% 0)'}],{duration:DURATA*.7,easing:curva,fill:'forwards'});
+      gp.style.height=h0+'px';
+      gp.animate([{height:h0+'px'},{height:h1+'px'}],{duration:DURATA*.7,easing:curva}).onfinish=function(){gp.style.height=''};
+      gp.style.height=h1+'px';
+      an.onfinish=function(){gq.classList.toggle('si',s);an.cancel()};
+    });
   })();
   
   (function(){
@@ -953,7 +977,7 @@ h2{text-wrap:wrap}
     var d=e.target.closest&&e.target.closest('.dett-pc');
     if(d){var c=d.closest('.piano');conta('dettagli/'+(c?c.id:'piano'),'Dettagli aperti');return}
     var o=e.target.closest&&e.target.closest('.opzione');
-    if(o&&o.getAttribute('aria-pressed')!=='true')conta('crescita-sito','Sito aggiunto a Crescita');
+    if(o&&o.getAttribute('aria-pressed')!=='true'){if(o.id==='sito-gestione')conta('sito-gestione','Gestione aggiunta al sito');else conta('crescita-sito','Sito aggiunto a Crescita')}
   },true);
   if(!('IntersectionObserver' in window))return;
   var viste={};
