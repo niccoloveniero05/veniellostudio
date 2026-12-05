@@ -2661,7 +2661,7 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){g.classList.add('
       var voci = [].map.call(card.querySelectorAll(".abb-lista > li"), function(li) {
         if (li.classList.contains("abb-voce-sito")) {
           if (!conSito) return "";
-          return '<li class="abb-voce-sito"><button type="button" tabindex="-1" aria-label="Togli sito web o e-commerce">' + li.querySelector(".abb-opz-segno").outerHTML + '<span><b>Sito web o <span class="nw">e-commerce</span></b>405 € invece di 450 €, una volta sola · <span class="abb-meno">−10%</span></span></button></li>';
+          return '<li class="abb-voce-sito"><button type="button" tabindex="-1" aria-label="Togli sito web o e-commerce">' + li.querySelector(".abb-opz-segno").outerHTML + '<span><b>Sito web o <span class="nw">e-commerce</span></b>450 € invece di 500 €, una volta sola, gestione compresa · <span class="abb-meno">−10%</span></span></button></li>';
         }
         var sp = li.querySelector(":scope > span");
         if (!sp) return "";
