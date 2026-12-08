@@ -1536,7 +1536,107 @@ sup.ast{font-size:.7em;line-height:0;color:var(--rec)}
 /* A CAPO dei titoli (24/11): su Safari per iPhone «text-wrap:balance» con la spaziatura negativa a volte crea una riga in più («ai» da solo).
    A capo normale; le parole da tenere insieme sono legate con &nbsp; nel testo */
 .t-sez,.t2,.eroe-sotto,.passo h3,.bz h2,.bz .t7,.pr-t,#t-pr{text-wrap:wrap!important}
-</style></head>
+</style><style>
+/* I NOSTRI LAVORI: schede colorate come le recensioni di linear.app, portano al video pubblico */
+#lavori{container-type:inline-size;--lv-t:#14130D;--lv-w:min(80vw,330px);--lv-gap:12px;--lv-peek:22px}
+#lavori .lv-rh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--lato)!important}
+#lavori .lv-dx{display:flex;align-items:center;gap:10px}
+#lavori .lv-fr{display:none;gap:10px}
+#lavori .lv-fr button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(245,244,239,.18);background:rgba(245,244,239,.04);color:var(--av);cursor:pointer;transition:background-color .2s ease}
+#lavori .lv-fr button:hover{background:rgba(245,244,239,.1)}
+#lavori .lv-fr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#lavori .lv-rail{display:flex;gap:var(--lv-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--lato);padding:28px var(--lato) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#lavori .lv-rail::-webkit-scrollbar{display:none}
+#lavori .lv-rail::after{content:"";flex:0 0 1px}
+.lv-card{position:relative;flex:0 0 var(--lv-w);aspect-ratio:4/5;scroll-snap-align:start;border-radius:14px;padding:22px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;color:var(--lv-t);text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.lv-card:hover{transform:translateY(-3px)}
+.lv-card:focus-visible{outline:2px solid var(--av);outline-offset:3px}
+.lv-c1{background:linear-gradient(165deg,#FFE3D1 0%,#F9C6AA 100%)}
+.lv-c2{background:linear-gradient(165deg,#F6ECD6 0%,#E8D4AC 100%)}
+.lv-c3{background:linear-gradient(165deg,#ECE4F6 0%,#D6C9EA 100%)}
+.lv-c4{background:linear-gradient(165deg,#E4EEDB 0%,#C9DBBE 100%)}
+.lv-c5{background:linear-gradient(165deg,#FFB98F 0%,#FF7A45 100%)}
+.lv-c6{background:linear-gradient(165deg,#E2EBF4 0%,#C6D7E8 100%)}
+.lv-titolo{margin:0;padding-right:24px;font:440 26px/1.4 var(--serif);letter-spacing:-.01em;text-wrap:pretty;color:var(--lv-t)}
+.lv-va{position:absolute;top:20px;right:18px;width:20px;height:20px;opacity:.55;transition:opacity .25s ease,transform .35s cubic-bezier(.16,1,.3,1)}
+.lv-va svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lv-card:hover .lv-va{opacity:1;transform:translate(2px,-2px)}
+.lv-piede{display:flex;align-items:center;gap:12px}
+.lv-logo{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center}
+.lv-logo svg{width:24px;height:24px}
+.lv-riga{flex:0 0 1px;align-self:stretch;min-height:36px;background:rgba(20,19,13,.2)}
+.lv-testo{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lv-testo b{font:500 15px/1.25 var(--sans);color:var(--lv-t)}
+.lv-testo span{font:400 14px/1.3 var(--sans);color:rgba(20,19,13,.6)}
+.lv-nota{margin:18px 0 0;padding:0 var(--lato);text-align:right;font:400 13px/1.5 var(--sans);color:var(--av3)}
+/* nota sotto le schede: al telefono su una riga sola, il carattere si adatta alla larghezza (Luca, 06/12) */
+@media (max-width:899px){.lv-nota{white-space:nowrap;font-size:min(13px,calc((100vw - 2 * var(--lato)) / 35.6))}}
+@media(min-width:900px){
+ #lavori .lv-rh{max-width:var(--max);margin:0 auto}
+ #lavori .lv-fr{display:flex}
+ #lavori{--lv-gap:16px;--lv-w:calc((min(100cqw,var(--max) + 2 * var(--lato)) - 2 * var(--lato) - 2 * 16px) / 3);--lv-peek:26px}
+ #lavori .lv-rail{scroll-snap-type:none;padding:40px max(var(--lato),calc((100vw - var(--max))/2)) 6px;scroll-padding-left:max(var(--lato),calc((100vw - var(--max))/2))}
+ .lv-card{aspect-ratio:4/5.2}
+ .lv-titolo{font-size:27px}
+ .lv-nota{white-space:nowrap}
+ /* parte poco più a destra dei partner (rientro di 48px), non dalla colonna del titolo */
+ #lavori .lv-rail{--lv-l:calc(max(0px,(100vw - var(--max) - 2 * var(--lato)) / 2) + var(--lato) + 48px);padding-left:var(--lv-l);scroll-padding-left:var(--lv-l)}
+}
+@media(min-width:1400px){
+ #lavori .lv-rail{--lv-l:calc(var(--lato) + 48px)}
+ #lavori{--lv-w:calc((100cqw - 2 * var(--lato) - 5 * 16px) / 6)}
+ .lv-card{padding:18px}
+ .lv-titolo{font-size:25px}
+ .lv-va{top:16px;right:14px}
+}
+/* MAZZETTO: schede della stessa pagina una sotto l'altra; passandoci sopra si aprono */
+.lv-gruppo{display:flex;flex:0 0 auto;position:relative;width:calc(var(--lv-w) + (var(--n) - 1) * var(--lv-peek));transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.lv-gruppo.aperto,.lv-gruppo:has(.lv-card:focus-visible){width:calc(var(--n) * var(--lv-w) + (var(--n) - 1) * var(--lv-gap))}
+@media (hover:hover){.lv-gruppo:hover{width:calc(var(--n) * var(--lv-w) + (var(--n) - 1) * var(--lv-gap))}}
+.lv-gruppo > .lv-card{z-index:calc(10 - var(--k));box-shadow:14px 0 26px -12px rgba(0,0,0,.55);transition:margin-left 1.1s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.16,1,.3,1),box-shadow 1.1s ease}
+.lv-gruppo > .lv-card + .lv-card{margin-left:calc(var(--lv-peek) - var(--lv-w));scroll-snap-align:none}
+.lv-gruppo > .lv-card + .lv-card .lv-va{opacity:0}
+.lv-gruppo.aperto > .lv-card + .lv-card,.lv-gruppo:has(.lv-card:focus-visible) > .lv-card + .lv-card{margin-left:var(--lv-gap);scroll-snap-align:start}
+.lv-gruppo.aperto > .lv-card,.lv-gruppo:has(.lv-card:focus-visible) > .lv-card{box-shadow:none}
+.lv-gruppo.aperto > .lv-card + .lv-card .lv-va,.lv-gruppo:has(.lv-card:focus-visible) > .lv-card + .lv-card .lv-va{opacity:.55}
+@media (hover:hover){
+ .lv-gruppo:hover > .lv-card + .lv-card{margin-left:var(--lv-gap)}
+ .lv-gruppo:hover > .lv-card{box-shadow:none}
+ .lv-gruppo:hover > .lv-card + .lv-card .lv-va{opacity:.55}
+}
+@media (prefers-reduced-motion:reduce){.lv-card,.lv-va,.lv-gruppo > .lv-card{transition:none}.lv-card:hover{transform:none}}
+</style>
+<style>
+/* COME SI PARTE: schede Veniello che si allargano verso sinistra mentre si scorre (--p da 0 a 1), poi scalino leggero */
+.pr{overflow-x:hidden;overflow-x:clip}
+.st{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+/* al telefono (Luca, 06/12): barre aperte a destra che entrano dal bordo dello schermo, il fondo sfuma verso l'esterno */
+.st-r{--p:0;--e:calc(1 - (1 - var(--p)) * (1 - var(--p)) * (1 - var(--p)));position:relative;isolation:isolate;
+ margin-left:calc(var(--k) * 10px);margin-right:calc(-1 * var(--lato));
+ display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:10px;align-items:center;padding:22px calc(var(--lato) + 22px) 24px 20px;
+ transform:translateX(calc((1 - var(--e)) * 22%));will-change:transform}
+.st-r::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px 0 0 14px;
+ background:linear-gradient(180deg,#1A1912 0%,#13120C 100%);box-shadow:inset 0 0 0 1px rgba(245,244,239,.085);
+ -webkit-mask-image:linear-gradient(90deg,#000 35%,rgba(0,0,0,.12) 100%);mask-image:linear-gradient(90deg,#000 35%,rgba(0,0,0,.12) 100%)}
+.st-n{font:400 44px/.9 'Unica One',var(--sans);letter-spacing:-.01em;color:var(--av)}
+.st-r h3{margin:0;font:450 clamp(22px,6.6vw,26px)/1.15 var(--serif);letter-spacing:-.012em;color:var(--av)}
+.st-r p{grid-column:1/-1;margin:0;font-size:16px;line-height:1.55;color:var(--av2);text-wrap:pretty}
+@media (min-width:900px){
+ .st{margin-top:56px;gap:12px;
+  --w0:min(100%,max(76%,860px));--off:max(0px,min(56px,(100% - 860px) / 2))}
+ .st-r{margin-left:auto;margin-right:0;transform:none;will-change:width;
+  width:calc(var(--w0) + (100% - var(--w0) - var(--k) * var(--off)) * var(--e));
+  grid-template-columns:56px minmax(0,1fr) 320px;column-gap:32px;padding:44px 36px}
+ .st-r::before{border-radius:14px;-webkit-mask-image:none;mask-image:none}
+ .st-n{font-size:56px}
+ .st-r h3{font-size:30px;white-space:nowrap}
+ .st-r p{grid-column:auto;line-height:1.6}
+}
+/* al computer (Luca, 06/12): blocchi un po' più lunghi, sporgono di 36px ai lati così il numero resta in riga col titolo */
+@media (min-width:1240px){.st{margin-left:-36px;margin-right:-36px;gap:14px}}
+@media (prefers-reduced-motion:reduce){.st-r{--p:1!important}}
+</style>
+</head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1551,7 +1651,7 @@ sup.ast{font-size:.7em;line-height:0;color:var(--rec)}
 <header class="testata" id="testata">
   <div class="testata-in">
     <a class="marchio" id="marchio-testata" href="#inizio" aria-label="Veniello Studio, torna all’inizio"><span class="vv" aria-hidden="true">V</span><span aria-hidden="true">eniello</span><i class="pl" aria-hidden="true"></i><span aria-hidden="true">studio</span></a>
-    <nav aria-label="Menu principale"><a href="#come">Come funziona</a><a href="#servizi">Servizi</a><a href="#progetti">Progetti</a><a href="#abbonamenti">Abbonamenti</a><a href="#domande">Domande</a></nav>
+    <nav aria-label="Menu principale"><a href="#come">Come funziona</a><a href="#servizi">Servizi</a><a href="#progetti">Partner</a><a href="#lavori">Lavori</a><a href="#abbonamenti">Abbonamenti</a><a href="#domande">Domande</a></nav>
     <a class="pill pill-piccola" id="testata-scrivi" href="https://wa.me/393520338377?text=Ciao%2C%20vorrei%20informazioni%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Scrivici</a>
   </div>
 </header>
@@ -1601,11 +1701,11 @@ sup.ast{font-size:.7em;line-height:0;color:var(--rec)}
  <div class="pr-in">
   <h2 class="pr-t" id="t-pr">Come si <em>parte</em><i aria-hidden="true"></i></h2>
   <p class="pr-s">Tre passi, uguali per tutti i&nbsp;servizi.</p>
-  <div class="pr-g" id="pr-g">
-   <article class="pr-p pr-1"><span class="pr-n">1</span><h3>Ci contatti</h3><p>Per WhatsApp o telefono, e ci racconti la tua attività in 2&nbsp;minuti.</p></article>
-   <article class="pr-p pr-2"><span class="pr-n">2</span><h3>Capiamo cosa ti serve</h3><p>Insieme decidiamo come&nbsp;partire.</p></article>
-   <article class="pr-p pr-3"><span class="pr-n">3</span><h3>Scegli</h3><p>Un abbonamento o un servizio. Al resto pensiamo&nbsp;noi.</p></article>
-  </div>
+  <ol class="st" id="st">
+   <li class="st-r" style="--k:0"><span class="st-n">1</span><h3>Ci contatti</h3><p>Per WhatsApp o telefono, e ci racconti la tua attività in 2&nbsp;minuti.</p></li>
+   <li class="st-r" style="--k:1"><span class="st-n">2</span><h3>Capiamo cosa ti serve</h3><p>Insieme decidiamo come&nbsp;partire.</p></li>
+   <li class="st-r" style="--k:2"><span class="st-n">3</span><h3>Scegli</h3><p>Un abbonamento o un servizio. Al resto pensiamo&nbsp;noi.</p></li>
+  </ol>
  </div>
 </section>
 <script>
@@ -1825,7 +1925,7 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){g.classList.add('
 </div></section>
 
 <section id="progetti" style="padding-left:0;padding-right:0">
- <div class="in rh" style="padding:0 20px"><h2>I nostri progetti.</h2><div class="fr"><button type="button" aria-label="Progetti precedenti" data-d="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" aria-label="Progetti successivi" data-d="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div></div>
+ <div class="in rh" style="padding:0 20px"><h2>I nostri Partner.</h2><div class="fr"><button type="button" aria-label="Partner precedenti" data-d="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" aria-label="Partner successivi" data-d="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div></div>
  <div class="rail">
   <a class="pj card" href="https://jueclub.it" target="_blank" rel="noopener" data-anima><div class="pjimg card-fondo"><img class="pj-foto" src="img/jue-bancone.jpg" alt="Il bancone del Jué Club" loading="lazy"></div><div class="card-nome"><h3>Jué Club</h3></div><div class="card-piede"><p class="card-lavori">Sito &amp; Gestione Social</p><p class="card-luogo">Montecatini Terme</p></div></a>
   <a class="pj card" href="https://www.instagram.com/azianoparfums.com/" target="_blank" rel="noopener" aria-label="Aziano Parfums"><div class="pjimg card-fondo azi"><svg viewBox="0 0 30 38" aria-hidden="true"><rect x="10" y="1" width="10" height="7" fill="#c9a46a"/><rect x="1.5" y="10.5" width="27" height="26" rx="2" fill="none" stroke="#c9a46a"/><path d="M8.6 31 15 15.5 21.4 31M11 25.6h8" fill="none" stroke="#f1eadf" stroke-width="1.2"/></svg><div><div class="azb">AZIANO</div><div class="azs">PARFUMS</div></div></div><div class="card-nome"><h3>Aziano Parfums</h3></div><div class="card-piede"><p class="card-lavori">E-commerce</p><p class="card-luogo">Stati Uniti</p></div></a>
@@ -1834,6 +1934,22 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){g.classList.add('
   <a class="pj card" href="https://www.elenabaldiwp.it/" target="_blank" rel="noopener" data-anima><div class="pjimg card-fondo"><img src="img/elena-dettagli.jpg" alt="" loading="lazy"></div><div class="card-nome"><h3>Elena Baldi<br><em>Wedding Planner</em></h3></div><div class="card-piede"><p class="card-lavori">Social e video</p><p class="card-luogo">Montecatini Terme</p></div></a>
   <a class="pj card" href="https://mattiamalpeli.com" target="_blank" rel="noopener" data-anima><div class="pjimg card-fondo"><img src="img/malpeli-5.jpg" alt="" loading="lazy"></div><div class="card-nome"><h3>Mattia Malpeli</h3></div><div class="card-piede"><p class="card-lavori">Sito personale in tre lingue</p><p class="card-luogo">Italia</p></div></a>
  </div>
+</section>
+
+<section id="lavori" style="padding-left:0;padding-right:0">
+ <div class="in lv-rh" style="padding:0 20px"><h2>I nostri Lavori.</h2><div class="lv-dx"><div class="lv-fr"><button type="button" aria-label="Lavori precedenti" data-d="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" aria-label="Lavori successivi" data-d="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div></div></div>
+ <div class="lv-rail">
+  <a class="lv-card lv-c1" href="https://www.instagram.com/reel/DgiZ9daxkbG/" target="_blank" rel="noopener" aria-label="The Fabrik Paris, Spot di Natale IA: Spot per un negozio di abbigliamento: reveal dei nuovi capi invernali. Si apre su Instagram"><span class="lv-va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span><p class="lv-titolo">Spot per un negozio di abbigliamento: reveal dei nuovi capi invernali.</p><span class="lv-piede"><span class="lv-logo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></span><span class="lv-riga"></span><span class="lv-testo"><b>The Fabrik Paris</b><span>Spot di Natale IA</span></span></span></a>
+  <a class="lv-card lv-c2" href="https://www.instagram.com/reel/DgP501-IEf4/" target="_blank" rel="noopener" aria-label="Sanada Toto, Video IA: Reel per un artista: videoclip per la sua nuova uscita. Si apre su Instagram"><span class="lv-va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span><p class="lv-titolo">Reel per un artista: videoclip per la sua nuova uscita.</p><span class="lv-piede"><span class="lv-logo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></span><span class="lv-riga"></span><span class="lv-testo"><b>Sanada Toto</b><span>Video IA</span></span></span></a>
+  <a class="lv-card lv-c3" href="https://www.instagram.com/reel/Dfw5EmtBIBc/" target="_blank" rel="noopener" aria-label="Toledoshop, Spot Black Friday: Spot per uno showroom di moda. Si apre su Instagram"><span class="lv-va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span><p class="lv-titolo">Spot per uno showroom di moda.</p><span class="lv-piede"><span class="lv-logo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></span><span class="lv-riga"></span><span class="lv-testo"><b>Toledoshop</b><span>Spot Black Friday</span></span></span></a>
+  <a class="lv-card lv-c4" href="https://www.instagram.com/reel/Dgf4y5Rj93s/" target="_blank" rel="noopener" aria-label="Bellafante Immobiliare, Video IA: Reel per un’agenzia immobiliare: presentazione di una nuova casa in vendita. Si apre su Instagram"><span class="lv-va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span><p class="lv-titolo">Reel per un’agenzia immobiliare: presentazione di una nuova casa in vendita.</p><span class="lv-piede"><span class="lv-logo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></span><span class="lv-riga"></span><span class="lv-testo"><b>Bellafante Immobiliare</b><span>Video IA</span></span></span></a>
+ <div class="lv-gruppo" role="group" style="--n:3" aria-label="Veniello Studio: 3 video">
+  <a class="lv-card lv-c5" style="--k:0" href="https://www.instagram.com/reel/Det69Y7uDkl/" target="_blank" rel="noopener" aria-label="Veniello Studio, Video IA: Reel per il nostro profilo: jet, villa e Parigi da una sola ripresa. Si apre su Instagram"><span class="lv-va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span><p class="lv-titolo">Reel per il nostro profilo: jet, villa e Parigi da una sola ripresa.</p><span class="lv-piede"><span class="lv-logo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></span><span class="lv-riga"></span><span class="lv-testo"><b>Veniello Studio</b><span>Video IA</span></span></span></a>
+  <a class="lv-card lv-c6" style="--k:1" href="https://www.instagram.com/reel/De_tAD6OQTN/" target="_blank" rel="noopener" aria-label="Veniello Studio, Video IA: Reel per il nostro profilo: Parigi, jet e yacht girati in una stanza. Si apre su Instagram"><span class="lv-va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span><p class="lv-titolo">Reel per il nostro profilo: Parigi, jet e yacht girati in una stanza.</p><span class="lv-piede"><span class="lv-logo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></span><span class="lv-riga"></span><span class="lv-testo"><b>Veniello Studio</b><span>Video IA</span></span></span></a>
+  <a class="lv-card lv-c1" style="--k:2" href="https://www.instagram.com/reel/DgXTTUBs_r6/" target="_blank" rel="noopener" aria-label="Veniello Studio, Video IA: Reel per il nostro profilo: Miami, Los Angeles e Tokyo da un parcheggio. Si apre su Instagram"><span class="lv-va"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span><p class="lv-titolo">Reel per il nostro profilo: Miami, Los Angeles e Tokyo da un parcheggio.</p><span class="lv-piede"><span class="lv-logo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></span><span class="lv-riga"></span><span class="lv-testo"><b>Veniello Studio</b><span>Video IA</span></span></span></a>
+ </div>
+ </div>
+ <p class="lv-nota">I pannelli riportano ai link pubblici sulle rispettive pagine social degli&nbsp;utenti.</p>
 </section>
 
 <section class="pr7" id="abbonamenti"><div class="in" style="text-align:center">
@@ -4164,6 +4280,49 @@ document.querySelectorAll(".fr button").forEach(function(b){b.addEventListener("
   })},{threshold:.2});
   ['inizio','come','servizi','progetti','abbonamenti','partner','domande','contatti'].forEach(function(id){var x=document.getElementById(id);if(x)o.observe(x)});
 })();
+</script>
+<script>
+/* Frecce di «I nostri lavori» + larghezza della barra di scorrimento, per avere le schede grandi come i partner */
+/* MAZZETTI: al computer si aprono passandoci sopra e la fila scorre per mostrarli tutti; al telefono il primo tocco apre
+   e si richiudono da soli solo tornando verso sinistra, quando la loro seconda scheda esce dallo schermo a destra.
+   Ogni scorrimento automatico si ferma appena il dito (o la rotellina) tocca la fila: niente scatti contro chi scorre. */
+(function(){var sez=document.getElementById('lavori');if(!sez)return;var r=sez.querySelector('.lv-rail'),tocco=matchMedia('(hover:none)'),giro=0,auto=false,tSnap=0;
+function aperto(){return sez.querySelector('.lv-gruppo.aperto')}
+/* al telefono l'aggancio delle schede resta sempre acceso: spegnerlo e riaccenderlo faceva tornare il browser di colpo
+   alla scheda agganciata prima (salto visto il 06/12). Si spegne solo al computer, dove comunque non c'è */
+function snapDopo(){clearTimeout(tSnap);tSnap=setTimeout(function(){if(!aperto()&&r.style.scrollSnapType)r.style.scrollSnapType=''},300)}
+function ferma(){giro++;auto=false}
+function mostra(g){if(tocco.matches)return;var id=++giro;auto=true;clearTimeout(tSnap);r.style.scrollSnapType='none';var t0=performance.now(),c=g.querySelectorAll('.lv-card');
+(function passo(){if(id!==giro)return;var cs=getComputedStyle(r),rr=r.getBoundingClientRect(),fine=Math.min(rr.right,document.documentElement.clientWidth)-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lato')||40),inizio=rr.left+parseFloat(cs.paddingLeft),troppo=c[c.length-1].getBoundingClientRect().right-fine,spazio=g.getBoundingClientRect().left-inizio;
+if(troppo>0.5&&spazio>0.5)r.scrollLeft+=Math.min(troppo,spazio);if(performance.now()-t0<1400)requestAnimationFrame(passo);else auto=false})()}
+/* chiusura (regola di L del 06/12): il mazzetto si richiude SOLO tornando verso sinistra, appena la sua seconda scheda
+   esce dallo schermo a destra. Andando a destra resta aperto: chiuderlo alle spalle spostava tutta la fila (vuoto e scatto su iPhone) */
+function chiudi(g){if(!g||!g.classList.contains('aperto'))return;ferma();g.classList.remove('aperto');snapDopo()}
+function controlla(){if(auto)return;[].slice.call(sez.querySelectorAll('.lv-gruppo.aperto')).forEach(function(g){var c=g.querySelectorAll('.lv-card'),rr=r.getBoundingClientRect();
+if(c.length>1&&c[1].getBoundingClientRect().left>=rr.right-1)chiudi(g)})}
+r.addEventListener('scroll',function(){controlla();if(!aperto())snapDopo()},{passive:true});
+['touchstart','pointerdown','wheel'].forEach(function(e){r.addEventListener(e,ferma,{passive:true})});
+sez.querySelectorAll('.lv-gruppo').forEach(function(g){
+ g.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)mostra(g)});
+ g.addEventListener('mouseleave',function(){ferma();snapDopo()});
+ g.addEventListener('focusin',function(ev){if(ev.target.matches(':focus-visible'))mostra(g)});
+ g.addEventListener('click',function(ev){if(tocco.matches&&!g.classList.contains('aperto')){ev.preventDefault();g.classList.add('aperto');mostra(g);sorveglia()}})});
+/* mentre un mazzetto è aperto il controllo gira a ogni fotogramma: su iPhone, nello scorrimento per inerzia, l'evento di scorrimento può arrivare tardi */
+function sorveglia(){if(!aperto())return;controlla();requestAnimationFrame(sorveglia)}
+})();
+(function(){function sb(){document.documentElement.style.setProperty('--sb',(innerWidth-document.documentElement.clientWidth)+'px')}sb();addEventListener('resize',sb)})();
+document.querySelectorAll("#lavori .lv-fr button").forEach(function(b){b.addEventListener("click",function(){var r=document.querySelector("#lavori .lv-rail"),c=r.querySelector(".lv-card"),g=parseFloat(getComputedStyle(r).columnGap)||16;r.scrollBy({left:(+b.dataset.d)*((c?c.offsetWidth:360)+g),behavior:"smooth"})})});
+</script>
+<script>
+/* COME SI PARTE: allarga le schede mentre si scorre, con un piccolo inseguimento per renderle morbide */
+(function(){var r=[].slice.call(document.querySelectorAll('#st .st-r'));if(!r.length)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){r.forEach(function(x){x.style.setProperty('--p',1)});return}
+var cur=r.map(function(){return 0}),on=false;
+function meta(x){var h=innerHeight,top=x.getBoundingClientRect().top;return Math.max(0,Math.min(1,(h*.95-top)/(h*.6)))}
+function giro(){var ancora=false;r.forEach(function(x,i){var m=meta(x),d=m-cur[i];if(Math.abs(d)>.001){cur[i]+=d*.12;ancora=true}else cur[i]=m;x.style.setProperty('--p',cur[i].toFixed(4))});
+if(ancora)requestAnimationFrame(giro);else on=false}
+function via(){if(!on){on=true;requestAnimationFrame(giro)}}
+addEventListener('scroll',via,{passive:true});addEventListener('resize',via);via()})();
 </script>
 </body>
 </html>
